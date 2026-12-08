@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zuza Esportes — proposta de site</title>
+<meta name="claude:search" content="Proposta de site de demonstração para uma loja de uniformes esportivos personalizados. Mostra catálogo por categoria, um formulário de orçamento que monta a mensagem de WhatsApp e a localização da loja. Visual vermelho, verde e branco, com camisas desenhadas, no estilo de site de loja de material esportivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de bairro orgulhosa, direta, esportiva
+   IDEA: a fachada da Zuza (vermelho, faixa verde e branca) virando vitrine online
+   PICTURE: três camisas desenhadas em leque, como num cabide de vitrine
+   COLOUR and TYPE: vermelho da fachada domina, verde de apoio, branco; Barlow Condensed como letreiro
+   LAYOUT: faixa de demonstração, topo, vitrine, categorias, orçamento, endereço, rodapé */
+:root{color-scheme:light dark;--red:#d3231c;--redd:#a3150f;--green:#0f6b3a;--bg:light-dark(#fff,#140b0a);--ink:light-dark(#1b1312,#f6efed);--soft:light-dark(#f6f1ef,#22150f);--line:light-dark(#e6dcd9,#3a2722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.5vw,44px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>.demo{background:#1b1312;color:#fff;font-size:13px;text-align:center;padding:8px 16px}</style>
+<div class="demo">Proposta de demonstração, não é o site oficial da loja. Criada por Daniel Peixinho de Oliveira.</div>
+
+<style>
+.top{background:var(--red);color:#fff;border-bottom:6px solid var(--green);box-shadow:0 3px 0 #fff inset}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.logo{font:800 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:30px}
+.logo small{font:600 14px Barlow,sans-serif;opacity:.9}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+.top nav a{text-decoration:none;padding:8px 0}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 1 33 29H1Z" fill="#fff"/><path d="M11 13h12l-12 10h12" stroke="#0f6b3a" stroke-width="3" fill="none"/></svg>ZUZA <small>Esportes</small></div>
+  <nav><a href="#catalogo">Catálogo</a><a href="#orcamento">Orçamento</a><a href="#loja">Onde estamos</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);text-transform:uppercase}
+.hero p{font-size:18px;max-width:34em;opacity:.95}
+.stars{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#1b1312;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:18px}
+.stars b{color:#e8a200}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.b1{background:#fff;color:var(--red)}.b2{background:var(--green);color:#fff}
+.shirts{min-height:330px;position:relative}
+.shirts svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.shirts{min-height:260px;order:-1}}
+</style>
+<section class="hero band"><div class="wrap">
+  <div>
+    <span class="stars"><b>★★★★★</b> 5,0 no Google · 332 avaliações</span>
+    <h1>Uniformes personalizados do jeito do seu time</h1>
+    <p>Camisas de futebol, uniformes para empresas, escolas e eventos, bonés, chinelos e bolsas. Produção própria aqui no Parque Capuava, em Santo André.</p>
+    <div class="cta"><a class="btn b1" href="#orcamento">Pedir orçamento</a><a class="btn b2" href="#catalogo">Ver o catálogo</a></div>
+  </div>
+  <div class="shirts" aria-label="Camisas personalizadas em exposição">
+    <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <path id="sh" d="M70 0 L40 6 L0 36 L22 78 L44 66 L44 200 L156 200 L156 66 L178 78 L200 36 L160 6 L130 0 Q100 26 70 0Z"/>
+        <linearGradient id="lt" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+        <pattern id="st" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#1d3fb8"/><rect x="14" width="14" height="10" fill="#101a3a"/></pattern>
+        <clipPath id="c1"><use href="#sh"/></clipPath>
+      </defs>
+      <ellipse cx="260" cy="318" rx="220" ry="14" fill="#000" opacity=".2"/>
+      <g transform="translate(40 80) rotate(-10 100 100)">
+        <use href="#sh" fill="#fff"/><g clip-path="url(#c1)"><rect x="0" y="0" width="200" height="40" fill="#0f6b3a"/><rect x="0" y="150" width="200" height="50" fill="#0f6b3a" opacity=".85"/></g>
+        <use href="#sh" fill="url(#lt)"/><path d="M90 70 l20 0 l-10 18z" fill="#0f6b3a"/>
+      </g>
+      <g transform="translate(280 80) rotate(10 100 100)">
+        <use href="#sh" fill="#b5160f"/><g clip-path="url(#c1)"><path d="M120 0 L200 0 L200 70 L150 70Z" fill="#f2b400"/></g>
+        <use href="#sh" fill="url(#lt)"/><rect x="112" y="74" width="30" height="8" rx="2" fill="#fff"/>
+      </g>
+      <g transform="translate(160 40)">
+        <g transform="rotate(90 100 100) rotate(-90 100 100)"><use href="#sh" fill="url(#st)" transform="rotate(90 100 100) rotate(-90 100 100)"/></g>
+        <use href="#sh" fill="url(#lt)"/>
+        <path d="M70 0 Q100 26 130 0" stroke="#fff" stroke-width="5" fill="none"/>
+        <text x="100" y="128" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="52" fill="#fff">10</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.cat{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cat h3{font-size:26px;margin:10px 0 6px}
+.cat p{margin:0 0 14px;opacity:.85}
+.cat a{color:var(--red);font-weight:600}
+.dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--red)}
+.dot svg{width:26px;height:26px}
+.note{font-size:13px;opacity:.7;margin-top:14px}
+</style>
+<section class="band" id="catalogo"><div class="wrap">
+  <h2>O que a gente faz</h2>
+  <div class="cats" id="cats"></div>
+  <p class="note">Textos de exemplo. As fotos reais dos trabalhos da loja entram aqui.</p>
+</div></section>
+
+<style>
+.orc{background:var(--green);color:#fff}
+.orc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.orc p{opacity:.92}
+form{display:grid;gap:14px;background:#fff;color:#1b1312;border-radius:20px;padding:22px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Barlow,sans-serif;min-height:46px;padding:0 12px;border:1px solid #d8ccc8;border-radius:10px;background:#fff;color:#1b1312}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.b3{background:var(--red);color:#fff;width:100%}
+.out{display:none;background:#dcf8c6;color:#1b1312;border-radius:14px 14px 14px 4px;padding:14px 16px;white-space:pre-wrap;font-size:15px}
+.out.on{display:block}
+.ol{font-size:13px;opacity:.75;margin:0}
+@media(max-width:760px){.orc .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section class="orc band" id="orcamento"><div class="wrap">
+  <div>
+    <h2>Orçamento em 1 minuto</h2>
+    <p>O cliente preenche, o site monta a mensagem e abre o WhatsApp da loja com o pedido pronto. Chega tudo organizado: tipo de peça, quantidade e prazo.</p>
+    <p class="out" id="out"></p>
+    <p class="ol" id="ol" hidden>Assim a mensagem chegaria no WhatsApp da loja. Nesta demonstração, nada é enviado.</p>
+  </div>
+  <form id="f">
+    <label>Seu nome<input id="nome" required autocomplete="name" placeholder="Ex.: Carlos"></label>
+    <label>O que você precisa<select id="tipo"></select></label>
+    <div class="row">
+      <label>Quantidade<input id="qtd" type="number" min="1" value="15" inputmode="numeric"></label>
+      <label>Para quando<input id="prazo" placeholder="Ex.: fim de janeiro"></label>
+    </div>
+    <label>Cores ou detalhes<input id="det" placeholder="Ex.: azul e preto, escudo no peito"></label>
+    <button class="btn b3">Montar pedido no WhatsApp</button>
+  </form>
+</div></section>
+
+<style>
+.loja .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.addr{font-size:19px;margin:12px 0 18px}
+.map{min-height:240px;border-radius:20px;background:var(--soft);border:1px solid var(--line);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.b4{background:var(--red);color:#fff}
+@media(max-width:760px){.loja .wrap{grid-template-columns:1fr}}
+</style>
+<section class="loja band" id="loja"><div class="wrap">
+  <div>
+    <h2>Venha conhecer a loja</h2>
+    <p class="addr">R. Laconia, 195, Parque Capuava<br>Santo André, SP, 09271-010</p>
+    <a class="btn b4" href="https://www.google.com/maps/search/?api=1&query=Zuza+Esportes+R.+Laconia+195+Santo+Andre">Abrir no Google Maps</a>
+  </div>
+  <div class="map" aria-hidden="true"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <g stroke="currentColor" opacity=".18" stroke-width="10" fill="none"><path d="M-10 60 L420 140"/><path d="M80 -10 L140 260"/><path d="M-10 200 L420 170"/><path d="M260 -10 L230 260"/><path d="M330 -10 L380 260" stroke-width="5"/></g>
+    <path d="M200 72c-22 0-38 16-38 37 0 28 38 66 38 66s38-38 38-66c0-21-16-37-38-37z" fill="#d3231c"/><circle cx="200" cy="108" r="13" fill="#fff"/>
+  </svg></div>
+</div></section>
+
+<style>
+footer{background:#1b1312;color:#e9dedb;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band"><div class="wrap">
+  <span>Zuza Esportes Comércio e Confecções · Santo André, SP</span>
+  <span>feito por daniel peixinho de oliveira · tristezanaoinfcontato@gmail.com</span>
+</div></footer>
+
+<script>
+{
+const ic={
+ bola:'<circle cx="13" cy="13" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 7l5 4-2 6h-6l-2-6z" fill="#fff"/>',
+ maleta:'<rect x="3" y="8" width="20" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 8V5h8v3" stroke="#fff" stroke-width="2" fill="none"/>',
+ estrela:'<path d="M13 3l3 7 7 .5-5.5 4.5 2 7L13 18l-6.5 4 2-7L3 10.5l7-.5z" fill="#fff"/>',
+ bone:'<path d="M4 17c0-6 4-10 9-10s9 4 9 10z" fill="#fff"/><path d="M2 18h22" stroke="#fff" stroke-width="2"/>'
+};
+const cats=[
+ ['bola','Times e clubes','Jogo completo com camisa, calção e meião, numeração e nomes. Para futebol de campo, society e futsal.','Times e clubes'],
+ ['maleta','Empresas','Camisas polo e camisetas com a sua marca, roupas profissionais para a equipe inteira.','Uniforme para empresa'],
+ ['estrela','Escolas e eventos','Camisetas de formatura, interclasse, corrida, igreja e festa, em qualquer quantidade.','Escola ou evento'],
+ ['bone','Bonés, chinelos e bolsas','Brindes personalizados para completar o uniforme ou presentear clientes.','Bonés, chinelos ou bolsas']
+];
+document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat"><div class="dot"><svg viewBox="0 0 26 26">${ic[c[0]]}</svg></div><h3>${c[1]}</h3><p>${c[2]}</p><a href="#orcamento" data-t="${c[3]}">Pedir orçamento</a></div>`).join('');
+const sel=document.getElementById('tipo');
+sel.innerHTML=cats.map(c=>`<option>${c[3]}</option>`).join('')+'<option>Outro</option>';
+document.getElementById('cats').addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)sel.value=a.dataset.t});
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const t=`Olá, Zuza! Meu nome é ${v('nome')}.\nQuero um orçamento de: ${sel.value}\nQuantidade: ${v('qtd')||'a definir'}\nPrazo: ${v('prazo')||'a combinar'}`+(v('det')?`\nDetalhes: ${v('det')}`:'');
+ const o=document.getElementById('out');o.textContent=t;o.classList.add('on');document.getElementById('ol').hidden=false;
+ o.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+}
+</script>
+</body>
+</html>
